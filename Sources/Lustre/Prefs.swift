@@ -54,7 +54,7 @@ final class Prefs: ObservableObject {
         showOnScroll = bool("showOnScroll", true)
         autoRehide = bool("autoRehide", true)
         rehideDelay = d.object(forKey: "rehideDelay") as? Double ?? 8
-        floatingBarEnabled = bool("floatingBarEnabled", true)
+        floatingBarEnabled = bool("floatingBarEnabled", false)
         hotkeysEnabled = bool("hotkeysEnabled", true)
         autoCheckUpdates = bool("autoCheckUpdates", true)
         realIcons = bool("realIcons", false)
