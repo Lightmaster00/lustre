@@ -186,6 +186,16 @@ enum S {
     static var sourceCode: String { tr("Source code on GitHub", "Code source sur GitHub", "Código fuente en GitHub", "Quellcode auf GitHub", "GitHub のソースコード") }
     static var license: String { tr("Free and open source (MIT)", "Gratuit et open source (MIT)", "Gratis y de código abierto (MIT)", "Kostenlos und quelloffen (MIT)", "無料・オープンソース（MIT）") }
 
+    // MARK: Order check
+    static var orderTitle: String { tr("Lustre's icons are in the wrong order", "Les éléments de Lustre sont dans le mauvais ordre",
+                                       "Los elementos de Lustre están en mal orden", "Lustres Elemente sind falsch angeordnet",
+                                       "Lustre の項目の順序が正しくありません") }
+    static var orderText: String { tr("Hold ⌘ and drag the ✦ icon so it sits to the right of the | separator (and ⋮ to the left of |). Until then, Lustre won't hide anything.",
+                                      "Maintiens ⌘ et glisse l'icône ✦ pour qu'elle soit à droite du séparateur | (et ⋮ à gauche de |). D'ici là, Lustre ne masque rien.",
+                                      "Mantén ⌘ y arrastra ✦ a la derecha del separador | (y ⋮ a la izquierda de |). Hasta entonces, Lustre no ocultará nada.",
+                                      "Halte ⌘ und ziehe ✦ rechts neben den Trenner | (und ⋮ links davon). Bis dahin blendet Lustre nichts aus.",
+                                      "⌘ を押しながら ✦ を区切り | の右へ（⋮ は | の左へ）ドラッグしてください。それまで Lustre は何も隠しません。") }
+
     // MARK: Welcome
     static var welcomeTitle: String { tr("Welcome to Lustre", "Bienvenue dans Lustre", "Te damos la bienvenida a Lustre", "Willkommen bei Lustre", "Lustre へようこそ") }
     static var welcomeText: String { tr("Hold ⌘ and drag menu bar icons to the left of the | separator to hide them, or to the left of the ⋮ separator to put them in the Floating Bar. Click the ✦ icon to show them.\n\nAllow Accessibility so Lustre can find, open and arrange your icons.",

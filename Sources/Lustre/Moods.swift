@@ -134,7 +134,7 @@ final class MoodController: ObservableObject {
     private var bag = Set<AnyCancellable>()
     private var timer: Timer?
 
-    init(prefs: Prefs = .shared) {
+    init(prefs: Prefs) {
         self.prefs = prefs
         activeMood = prefs.mood(prefs.dayMoodID)
         recompute()

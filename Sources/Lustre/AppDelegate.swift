@@ -14,7 +14,7 @@ final class Services {
 
     init() {
         sections = MenuBarSections()
-        moods = MoodController()
+        moods = MoodController(prefs: .shared)
         overlay = MenuBarOverlay(moods: moods)
         actions = ItemActions(sections: sections)
         floatingBar = FloatingBarController(sections: sections, actions: actions)
@@ -34,6 +34,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         services = Services()
         settings = SettingsWindowController(services: services)
         services.sections.setMainAction(target: self, action: #selector(mainIconClicked(_:)))
+        services.sections.onOrderProblem = { [weak self] in self?.orderProblem() }
         services.sections.start()
 
         registerHotKeys()
@@ -149,6 +150,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         })
     }
 
+    private var orderAlertShown = false
+
+    private func orderProblem() {
+        guard !orderAlertShown else { return }
+        orderAlertShown = true
+        let alert = NSAlert()
+        alert.messageText = S.orderTitle
+        alert.informativeText = S.orderText
+        alert.icon = NSApp.applicationIconImage
+        alert.addButton(withTitle: S.ok)
+        NSApp.activate(ignoringOtherApps: true)
+        alert.runModal()
+        orderAlertShown = false
+    }
+
     // MARK: First launch
 
     private func welcome() {
@@ -163,6 +179,5 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if alert.runModal() == .alertFirstButtonReturn && !Permissions.accessibility {
             Permissions.requestAccessibility()
         }
-        services.sections.setState(.shown)
     }
 }

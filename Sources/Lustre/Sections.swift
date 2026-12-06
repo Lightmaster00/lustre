@@ -17,7 +17,11 @@ enum RevealState {
 ///     [Floating Bar icons] ⋮ [hidden icons] | ✦ [always-visible icons] [system]
 @MainActor
 final class MenuBarSections: ObservableObject {
-    @Published private(set) var state: RevealState = .hidden
+    // Starts revealed: nothing is hidden until the order of Lustre's items has been checked.
+    @Published private(set) var state: RevealState = .shown
+
+    /// Called when Lustre's items are in an order that would hide everything (✦ left of |).
+    var onOrderProblem: (@MainActor () -> Void)?
 
     let main: NSStatusItem
     let hiddenSeparator: NSStatusItem
@@ -75,6 +79,15 @@ final class MenuBarSections: ObservableObject {
     }
 
     func start() {
+        // Check the order once macOS has laid the items out, then hide.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            guard let self else { return }
+            if self.orderIsSafe() {
+                self.setState(.hidden)
+            } else {
+                self.onOrderProblem?()
+            }
+        }
         timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
@@ -93,6 +106,11 @@ final class MenuBarSections: ObservableObject {
     // MARK: State
 
     func setState(_ new: RevealState) {
+        if new == .hidden && !orderIsSafe() {
+            if state == .hidden { state = .shown; apply() }
+            onOrderProblem?()
+            return
+        }
         if new == .all && !prefs.floatingBarEnabled {
             state = .shown
         } else {
@@ -109,6 +127,33 @@ final class MenuBarSections: ObservableObject {
 
     /// Counts as activity: delays the automatic hiding.
     func noteActivity() { lastActivity = Date() }
+
+    /// True when ✦ is right of the | separator (and ⋮ left of |), so collapsing can't hide ✦ itself.
+    func orderIsSafe() -> Bool {
+        guard let mainFrame = main.button?.window?.frame,
+              let hiddenFrame = hiddenSeparator.button?.window?.frame else { return false }
+        guard NSScreen.screens.contains(where: { $0.frame.intersects(mainFrame) }) else { return false }
+        guard hiddenFrame.maxX <= mainFrame.minX + 2 else { return false }
+        if prefs.floatingBarEnabled, let floatingFrame = floatingSeparator.button?.window?.frame {
+            guard floatingFrame.maxX < hiddenFrame.maxX else { return false }
+        }
+        return true
+    }
+
+    /// After hiding, makes sure ✦ is still on screen; otherwise reveals everything again.
+    private func watchdog() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { [weak self] in
+            guard let self, self.state == .hidden else { return }
+            let onScreen = self.main.button?.window.map { w in
+                NSScreen.screens.contains { $0.frame.intersects(w.frame) }
+            } ?? false
+            if !onScreen {
+                self.state = .shown
+                self.apply()
+                self.onOrderProblem?()
+            }
+        }
+    }
 
     private func apply() {
         let floating = prefs.floatingBarEnabled
@@ -128,6 +173,7 @@ final class MenuBarSections: ObservableObject {
         hiddenSeparator.button?.image = state == .hidden ? nil : Self.separatorImage(dotted: false)
         floatingSeparator.button?.image = state == .all ? Self.separatorImage(dotted: true) : nil
         updateMainIcon()
+        if state == .hidden { watchdog() }
     }
 
     private func updateMainIcon() {

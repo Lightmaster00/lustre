@@ -151,3 +151,13 @@ enum Permissions {
         }
     }
 }
+
+@MainActor
+func showError(_ title: String, _ error: Error) {
+    NSLog("Lustre: \(title): \(error)")
+    let alert = NSAlert()
+    alert.messageText = title
+    alert.informativeText = error.localizedDescription
+    NSApp.activate(ignoringOtherApps: true)
+    alert.runModal()
+}
