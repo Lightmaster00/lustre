@@ -79,6 +79,14 @@ enum AX {
         value(element, attribute) as? String
     }
 
+    /// The first attribute with a non-empty text value, or "".
+    static func firstNonEmpty(_ element: AXUIElement, _ attributes: [String]) -> String {
+        for attribute in attributes {
+            if let value = string(element, attribute), !value.isEmpty { return value }
+        }
+        return ""
+    }
+
     static func element(_ element: AXUIElement, _ attribute: String) -> AXUIElement? {
         guard let v = value(element, attribute), CFGetTypeID(v) == AXUIElementGetTypeID() else { return nil }
         return (v as! AXUIElement)
@@ -226,11 +234,8 @@ enum MenuBarScanner {
             var seen: [String: Int] = [:]
             for child in AX.children(extras) {
                 guard let frame = AX.frame(child), frame.width > 0 else { continue }
-                let title = AX.string(child, kAXTitleAttribute).flatMap { $0.isEmpty ? nil : $0 }
-                    ?? AX.string(child, kAXDescriptionAttribute).flatMap { $0.isEmpty ? nil : $0 }
-                    ?? AX.string(child, kAXHelpAttribute).flatMap { $0.isEmpty ? nil : $0 }
-                    ?? AX.string(child, kAXIdentifierAttribute)
-                    ?? ""
+                let title = AX.firstNonEmpty(child, [kAXTitleAttribute, kAXDescriptionAttribute,
+                                                     kAXHelpAttribute, kAXIdentifierAttribute])
                 let base = "\(running?.bundleIdentifier ?? appName)|\(title)"
                 let n = seen[base, default: 0]
                 seen[base] = n + 1
