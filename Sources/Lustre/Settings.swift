@@ -301,7 +301,6 @@ private struct AppearanceTab: View {
             }
         }
         .formStyle(.grouped)
-        .onAppear { moods.previewMood = editing.wrappedValue }
         .onDisappear { moods.previewMood = nil }
         .onChange(of: editing.wrappedValue) { _, mood in moods.previewMood = mood }
     }
