@@ -240,7 +240,7 @@ private struct ItemsTab: View {
 private struct AppearanceTab: View {
     @ObservedObject private var prefs = Prefs.shared
     let moods: MoodController
-    @State private var editingID: UUID = Prefs.shared.dayMoodID
+    @State private var editingID: UUID = Mood.frostID
 
     var body: some View {
         Form {

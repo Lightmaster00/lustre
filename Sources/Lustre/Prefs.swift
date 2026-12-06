@@ -66,8 +66,8 @@ final class Prefs: ObservableObject {
             loaded = saved
         }
         moods = loaded
-        dayMoodID = UUID(uuidString: d.string(forKey: "dayMood") ?? "") ?? Mood.frostID
-        nightMoodID = UUID(uuidString: d.string(forKey: "nightMood") ?? "") ?? Mood.midnightID
+        dayMoodID = UUID(uuidString: d.string(forKey: "dayMood") ?? "") ?? Mood.nativeID
+        nightMoodID = UUID(uuidString: d.string(forKey: "nightMood") ?? "") ?? Mood.nativeID
         moodSwitch = MoodSwitch(rawValue: d.string(forKey: "moodSwitch") ?? "") ?? .appearance
         dayStart = d.object(forKey: "dayStart") as? Int ?? 7 * 60
         nightStart = d.object(forKey: "nightStart") as? Int ?? 20 * 60
