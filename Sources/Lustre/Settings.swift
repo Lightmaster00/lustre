@@ -31,7 +31,7 @@ struct SettingsView: View {
 
     var body: some View {
         TabView {
-            GeneralTab()
+            GeneralTab(services: services)
                 .tabItem { Label(S.tabGeneral, systemImage: "gearshape") }
             ItemsTab(services: services)
                 .tabItem { Label(S.tabItems, systemImage: "menubar.rectangle") }
@@ -48,6 +48,7 @@ struct SettingsView: View {
 
 @MainActor
 private struct GeneralTab: View {
+    let services: Services
     @ObservedObject private var prefs = Prefs.shared
     @State private var launchAtLogin = LoginItem.isEnabled
     @State private var accessibility = Permissions.accessibility
@@ -77,7 +78,11 @@ private struct GeneralTab: View {
                 }
             }
             Section(S.floatingHeader) {
-                Toggle(S.floatingEnable, isOn: $prefs.floatingBarEnabled)
+                Toggle(S.floatingEnable, isOn: Binding(
+                    get: { prefs.floatingBarEnabled },
+                    set: { on in
+                        if on { Task { await services.actions.enableRemovedSection() } } else { prefs.floatingBarEnabled = false }
+                    }))
                 Text(S.floatingHelp).font(.callout).foregroundStyle(.secondary)
             }
             Section(S.shortcutsHeader) {
@@ -158,8 +163,8 @@ private struct ItemsTab: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top) {
                 Text(S.itemsHelp).font(.callout).foregroundStyle(.secondary)
                 Spacer()
                 if model.busy { ProgressView().controlSize(.small) }
@@ -175,15 +180,21 @@ private struct ItemsTab: View {
                 .padding(10)
                 .background(RoundedRectangle(cornerRadius: 8).fill(Color.orange.opacity(0.12)))
             }
-            ScrollView {
-                VStack(spacing: 12) {
-                    ForEach(Zone.allCases) { zone in
-                        if zone != .floating || prefs.floatingBarEnabled {
-                            zoneBox(zone)
+            List {
+                ForEach(Zone.allCases) { zone in
+                    let items = model.items.filter { $0.section == zone }
+                    if !items.isEmpty {
+                        Section {
+                            ForEach(items.reversed()) { item in row(item) }
+                        } header: {
+                            Label(zone.title, systemImage: zone.symbol)
+                        } footer: {
+                            Text(zone.help).font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
             }
+            .listStyle(.inset(alternatesRowBackgrounds: true))
             Toggle(S.realIcons, isOn: $prefs.realIcons)
                 .onChange(of: prefs.realIcons) { _, on in
                     if on && !Permissions.screenRecording { Permissions.requestScreenRecording() }
@@ -194,60 +205,32 @@ private struct ItemsTab: View {
         .onAppear { model.refresh() }
     }
 
-    private func zoneBox(_ zone: Zone) -> some View {
-        let items = model.items.filter { $0.section == zone }
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Label(zone.title, systemImage: zone.symbol).font(.headline)
-                Text("\(items.count)").foregroundStyle(.secondary)
-                Spacer()
-            }
-            Text(zone.help).font(.caption).foregroundStyle(.secondary)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    if items.isEmpty {
-                        Text(S.emptySection).font(.callout).foregroundStyle(.tertiary).frame(height: 34)
-                    }
-                    ForEach(items.reversed()) { item in
-                        chip(item)
-                    }
-                }
-                .padding(.vertical, 2)
-            }
-        }
-        .padding(12)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(Color.primary.opacity(0.05)))
-        .dropDestination(for: String.self) { ids, _ in
-            guard let id = ids.first else { return false }
-            model.move(id: id, to: zone)
-            return true
-        }
-    }
-
-    private func chip(_ item: MenuBarItem) -> some View {
+    private func row(_ item: MenuBarItem) -> some View {
         let image = icons.image(for: item)
-        return HStack(spacing: 6) {
+        return HStack(spacing: 10) {
             Image(nsImage: image)
                 .renderingMode(image.isTemplate ? .template : .original)
                 .resizable()
                 .aspectRatio(contentMode: .fit)
-                .frame(width: 18, height: 16)
-            Text(item.displayName).font(.system(size: 12)).lineLimit(1)
-        }
-        .padding(.horizontal, 9)
-        .frame(height: 30)
-        .background(RoundedRectangle(cornerRadius: 7, style: .continuous).fill(Color(nsColor: .controlBackgroundColor)))
-        .overlay(RoundedRectangle(cornerRadius: 7, style: .continuous).strokeBorder(Color.primary.opacity(0.1)))
-        .help(item.appName)
-        .draggable(item.id)
-        .contextMenu {
-            ForEach(Zone.allCases) { zone in
-                if zone != item.section && (zone != .floating || prefs.floatingBarEnabled) {
-                    Button(S.moveTo(zone.title)) { model.move(id: item.id, to: zone) }
+                .frame(width: 20, height: 17)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(item.displayName).lineLimit(1)
+                if item.displayName != item.appName {
+                    Text(item.appName).font(.caption).foregroundStyle(.secondary).lineLimit(1)
                 }
             }
+            Spacer()
+            Picker("", selection: Binding(get: { item.section }, set: { model.move(id: item.id, to: $0) })) {
+                ForEach(Zone.allCases) { zone in
+                    Text(zone.shortTitle).tag(zone)
+                }
+            }
+            .pickerStyle(.segmented)
+            .labelsHidden()
+            .frame(width: 270)
+            .disabled(model.busy)
         }
+        .padding(.vertical, 3)
     }
 }
 

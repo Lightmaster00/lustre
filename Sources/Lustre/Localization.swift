@@ -42,22 +42,22 @@ enum S {
     // MARK: Sections
     static var sectionVisible: String { tr("Always Visible", "Toujours visibles", "Siempre visibles", "Immer sichtbar", "常に表示") }
     static var sectionHidden: String { tr("Hidden", "Masquées", "Ocultos", "Ausgeblendet", "非表示") }
-    static var sectionFloating: String { tr("Floating Bar", "Barre flottante", "Barra flotante", "Schwebende Leiste", "フローティングバー") }
-    static var sectionVisibleHelp: String { tr("Always shown in the menu bar.",
-                                               "Toujours affichées dans la barre de menus.",
-                                               "Siempre en la barra de menús.",
-                                               "Immer in der Menüleiste.",
-                                               "常にメニューバーに表示されます。") }
+    static var sectionFloating: String { tr("Removed", "Retirées", "Retirados", "Entfernt", "削除済み") }
+    static var sectionVisibleHelp: String { tr("Always shown in the menu bar, never hidden.",
+                                               "Toujours affichées dans la barre de menus, jamais masquées.",
+                                               "Siempre en la barra de menús, nunca ocultos.",
+                                               "Immer in der Menüleiste, nie ausgeblendet.",
+                                               "常にメニューバーに表示され、隠れません。") }
     static var sectionHiddenHelp: String { tr("Shown when you click the Lustre icon, then hidden again.",
                                               "Apparaissent quand tu cliques sur l'icône Lustre, puis se cachent à nouveau.",
                                               "Aparecen al hacer clic en el icono de Lustre y luego se ocultan.",
                                               "Erscheinen beim Klick auf das Lustre-Symbol und verschwinden wieder.",
                                               "Lustre アイコンをクリックすると表示され、また隠れます。") }
-    static var sectionFloatingHelp: String { tr("Wait in a bar below the menu bar: ⌥-click the Lustre icon or press ⌃⌥⌘B.",
-                                                "Attendent dans une barre sous la barre de menus : ⌥-clic sur l'icône Lustre ou ⌃⌥⌘B.",
-                                                "Esperan en una barra bajo la barra de menús: ⌥-clic en el icono de Lustre o ⌃⌥⌘B.",
-                                                "Warten in einer Leiste unter der Menüleiste: ⌥-Klick auf das Lustre-Symbol oder ⌃⌥⌘B.",
-                                                "メニューバーの下のバーに入ります：Lustre アイコンを ⌥-クリック、または ⌃⌥⌘B。") }
+    static var sectionFloatingHelp: String { tr("Never shown in the menu bar. Still reachable from the Floating Bar: ⌥-click the Lustre icon or press ⌃⌥⌘B.",
+                                                "Jamais affichées dans la barre de menus. Toujours accessibles depuis la barre flottante : ⌥-clic sur l'icône Lustre ou ⌃⌥⌘B.",
+                                                "Nunca se muestran en la barra de menús. Accesibles desde la barra flotante: ⌥-clic en Lustre o ⌃⌥⌘B.",
+                                                "Nie in der Menüleiste. Weiter erreichbar über die schwebende Leiste: ⌥-Klick auf Lustre oder ⌃⌥⌘B.",
+                                                "メニューバーには表示されません。フローティングバー（Lustre を ⌥-クリック、または ⌃⌥⌘B）から使えます。") }
     static var floatingEmpty: String { tr("Nothing in the Floating Bar yet", "Rien dans la barre flottante pour l'instant",
                                           "Aún no hay nada en la barra flotante", "Noch nichts in der schwebenden Leiste",
                                           "フローティングバーはまだ空です") }
@@ -93,15 +93,13 @@ enum S {
                                        "Volver a ocultarlos automáticamente", "Automatisch wieder ausblenden", "自動的にまた隠す") }
     static func afterSeconds(_ n: Int) -> String { tr("After \(n) s", "Après \(n) s", "Tras \(n) s", "Nach \(n) s", "\(n) 秒後") }
 
-    static var floatingHeader: String { tr("Floating Bar", "Barre flottante", "Barra flotante", "Schwebende Leiste", "フローティングバー") }
-    static var floatingEnable: String { tr("Use the Floating Bar section", "Utiliser la section Barre flottante",
-                                           "Usar la sección Barra flotante", "Bereich „Schwebende Leiste“ verwenden",
-                                           "フローティングバーのセクションを使う") }
-    static var floatingHelp: String { tr("Icons placed to the left of the dotted separator wait in a bar that opens below the menu bar: ⌥-click the Lustre icon or press ⌃⌥⌘B.",
-                                         "Les icônes placées à gauche du séparateur en pointillés attendent dans une barre qui s'ouvre sous la barre de menus : ⌥-clic sur l'icône Lustre ou ⌃⌥⌘B.",
-                                         "Los iconos a la izquierda del separador punteado esperan en una barra bajo la barra de menús: ⌥-clic en el icono de Lustre o ⌃⌥⌘B.",
-                                         "Symbole links vom gepunkteten Trenner warten in einer Leiste unter der Menüleiste: ⌥-Klick auf das Lustre-Symbol oder ⌃⌥⌘B.",
-                                         "点線の区切りより左のアイコンは、メニューバーの下に開くバーに入ります：Lustre アイコンを ⌥-クリック、または ⌃⌥⌘B。") }
+    static var floatingHeader: String { tr("Removed icons", "Icônes retirées", "Iconos retirados", "Entfernte Symbole", "削除したアイコン") }
+    static var floatingEnable: String { tr("Allow removing icons from the menu bar", "Permettre de retirer des icônes de la barre de menus", "Permitir retirar iconos de la barra de menús", "Symbole aus der Menüleiste entfernen erlauben", "メニューバーからアイコンを削除できるようにする") }
+    static var floatingHelp: String { tr("Removed icons (left of the dotted ⋮ separator) never appear in the menu bar. If you need one, it's in the Floating Bar: ⌥-click the Lustre icon or press ⌃⌥⌘B.",
+                                         "Les icônes retirées (à gauche du séparateur en pointillés ⋮) n'apparaissent jamais dans la barre de menus. Si tu en as besoin, elles sont dans la barre flottante : ⌥-clic sur l'icône Lustre ou ⌃⌥⌘B.",
+                                         "Los iconos retirados (a la izquierda de ⋮) nunca aparecen en la barra de menús. Si necesitas uno, está en la barra flotante: ⌥-clic en Lustre o ⌃⌥⌘B.",
+                                         "Entfernte Symbole (links vom Trenner ⋮) erscheinen nie in der Menüleiste. Bei Bedarf sind sie in der schwebenden Leiste: ⌥-Klick auf Lustre oder ⌃⌥⌘B.",
+                                         "削除したアイコン（⋮ の左）はメニューバーに表示されません。必要なときはフローティングバー（Lustre を ⌥-クリック、または ⌃⌥⌘B）から。") }
 
     static var shortcutsHeader: String { tr("Keyboard shortcuts", "Raccourcis clavier", "Atajos de teclado", "Tastenkürzel", "キーボードショートカット") }
     static var shortcutsEnable: String { tr("Global shortcuts", "Raccourcis globaux", "Atajos globales", "Globale Kurzbefehle", "グローバルショートカット") }
@@ -125,11 +123,11 @@ enum S {
     static var granted: String { tr("Granted", "Accordée", "Concedido", "Erteilt", "許可済み") }
     static var grant: String { tr("Grant…", "Autoriser…", "Permitir…", "Erlauben …", "許可…") }
 
-    static var itemsHelp: String { tr("Drag icons from one section to another. You can also ⌘-drag them right in the menu bar.",
-                                      "Glisse les icônes d'une section à l'autre. Tu peux aussi les ⌘-glisser directement dans la barre de menus.",
-                                      "Arrastra los iconos entre secciones. También puedes ⌘-arrastrarlos en la barra de menús.",
-                                      "Ziehe Symbole zwischen den Bereichen. Du kannst sie auch mit ⌘ direkt in der Menüleiste ziehen.",
-                                      "アイコンをセクション間でドラッグします。メニューバーで直接 ⌘-ドラッグもできます。") }
+    static var itemsHelp: String { tr("Choose for each icon: always visible, hidden (shown when you click the Lustre icon) or removed.",
+                                      "Choisis pour chaque icône : toujours visible, masquée (affichée d'un clic sur l'icône Lustre) ou retirée.",
+                                      "Elige para cada icono: siempre visible, oculto (se muestra con un clic en Lustre) o retirado.",
+                                      "Wähle für jedes Symbol: immer sichtbar, ausgeblendet (per Klick auf Lustre) oder entfernt.",
+                                      "アイコンごとに選択：常に表示、非表示（Lustre をクリックで表示）、削除。") }
     static var refresh: String { tr("Refresh", "Actualiser", "Actualizar", "Aktualisieren", "更新") }
     static var needsAccessibility: String { tr("Grant Accessibility to list and arrange menu bar icons.",
                                                "Autorise l'accessibilité pour lister et ranger les icônes.",
@@ -141,6 +139,10 @@ enum S {
                                       "実際のアイコンを表示（画面収録）") }
     static var emptySection: String { tr("Drop icons here", "Dépose des icônes ici", "Suelta iconos aquí", "Symbole hierher ziehen", "ここにドロップ") }
     static func moveTo(_ section: String) -> String { tr("Move to “\(section)”", "Déplacer vers « \(section) »", "Mover a «\(section)»", "Nach „\(section)“ verschieben", "「\(section)」へ移動") }
+
+    static var zoneVisibleShort: String { tr("Visible", "Visible", "Visible", "Sichtbar", "表示") }
+    static var zoneHiddenShort: String { tr("Hidden", "Masquée", "Oculto", "Ausgeblendet", "非表示") }
+    static var zoneRemovedShort: String { tr("Removed", "Retirée", "Retirado", "Entfernt", "削除") }
 
     // MARK: Appearance
     static var moodsHeader: String { tr("Moods", "Ambiances", "Ambientes", "Stimmungen", "ムード") }

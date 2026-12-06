@@ -149,7 +149,7 @@ final class MenuBarOverlay {
             let bar = screen.menuBarFrame
             let frame = CGRect(x: bar.minX, y: bar.minY - Self.shadowRoom, width: bar.width, height: bar.height + Self.shadowRoom)
             let model = OverlayModel(mood: moods.activeMood, barHeight: bar.height)
-            let panel = NSPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel],
+            let panel = BackdropPanel(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel],
                                 backing: .buffered, defer: false)
             panel.level = Self.level
             panel.backgroundColor = .clear
@@ -235,4 +235,11 @@ struct MoodPreview: View {
         .frame(width: 520, height: 70)
         .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
+}
+
+/// macOS moves ordinary windows out from under the menu bar: this one must stay exactly there.
+final class BackdropPanel: NSPanel {
+    override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }
+    override var canBecomeKey: Bool { false }
+    override var canBecomeMain: Bool { false }
 }

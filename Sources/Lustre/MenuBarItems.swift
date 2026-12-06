@@ -16,6 +16,14 @@ enum Zone: String, CaseIterable, Codable, Identifiable {
         }
     }
 
+    var shortTitle: String {
+        switch self {
+        case .visible: return S.zoneVisibleShort
+        case .hidden: return S.zoneHiddenShort
+        case .floating: return S.zoneRemovedShort
+        }
+    }
+
     var help: String {
         switch self {
         case .visible: return S.sectionVisibleHelp
@@ -28,7 +36,7 @@ enum Zone: String, CaseIterable, Codable, Identifiable {
         switch self {
         case .visible: return "eye"
         case .hidden: return "eye.slash"
-        case .floating: return "rectangle.topthird.inset.filled"
+        case .floating: return "minus.circle"
         }
     }
 }
@@ -315,6 +323,23 @@ final class ItemActions {
         }
     }
 
+    /// Turns the Removed section on with ⋮ left of every icon, so nothing gets removed by accident.
+    func enableRemovedSection() async {
+        let prefs = Prefs.shared
+        if !prefs.floatingBarEnabled { prefs.floatingBarEnabled = true }
+        guard Permissions.accessibility else { return }
+        sections.holdOpen = true
+        defer { sections.holdOpen = false; sections.noteActivity() }
+        sections.setState(.all)
+        try? await Task.sleep(nanoseconds: 450_000_000)
+        guard let separator = sections.separatorFrame(.floating) else { return }
+        let removed = MenuBarScanner.scan(sections: sections).filter { $0.frame.maxX <= separator.minX + 2 }
+        guard let leftmost = removed.map(\.frame.minX).min() else { return }
+        await Mouse.commandDrag(from: CGPoint(x: separator.midX, y: separator.midY),
+                                to: CGPoint(x: leftmost + 2, y: separator.midY))
+        try? await Task.sleep(nanoseconds: 300_000_000)
+    }
+
     /// Moves an icon to another section with a ⌘-drag. Returns false if it couldn't be done.
     @discardableResult
     func move(_ item: MenuBarItem, to target: Zone) async -> Bool {
@@ -323,7 +348,7 @@ final class ItemActions {
             Permissions.requestAccessibility()
             return false
         }
-        if target == .floating && !Prefs.shared.floatingBarEnabled { return false }
+        if target == .floating && !Prefs.shared.floatingBarEnabled { await enableRemovedSection() }
         sections.holdOpen = true
         defer { sections.holdOpen = false; sections.noteActivity() }
         sections.setState(.all)
