@@ -137,8 +137,6 @@ enum S {
     static var realIcons: String { tr("Show the real icons (Screen Recording)", "Afficher les vraies icônes (enregistrement de l'écran)",
                                       "Mostrar los iconos reales (grabación de pantalla)", "Echte Symbole zeigen (Bildschirmaufnahme)",
                                       "実際のアイコンを表示（画面収録）") }
-    static var emptySection: String { tr("Drop icons here", "Dépose des icônes ici", "Suelta iconos aquí", "Symbole hierher ziehen", "ここにドロップ") }
-    static func moveTo(_ section: String) -> String { tr("Move to “\(section)”", "Déplacer vers « \(section) »", "Mover a «\(section)»", "Nach „\(section)“ verschieben", "「\(section)」へ移動") }
 
     static var zoneVisibleShort: String { tr("Visible", "Visible", "Visible", "Sichtbar", "表示") }
     static var zoneHiddenShort: String { tr("Hidden", "Masquée", "Oculto", "Ausgeblendet", "非表示") }
