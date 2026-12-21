@@ -35,6 +35,16 @@ enum S {
     static var floatingBarMenu: String { tr("Floating Bar", "Barre flottante", "Barra flotante", "Schwebende Leiste", "フローティングバー") }
     static var findItem: String { tr("Find Menu Bar Item…", "Trouver une icône…", "Buscar un icono…", "Symbol suchen …", "メニューバー項目を検索…") }
     static var moodMenu: String { tr("Mood", "Ambiance", "Ambiente", "Stimmung", "ムード") }
+    static var profileMenu: String { tr("Profile", "Profil", "Perfil", "Profil", "プロファイル") }
+    static var saveProfile: String { tr("Save Current Layout…", "Enregistrer la disposition actuelle…", "Guardar la disposición actual…", "Aktuelle Anordnung sichern …", "現在の配置を保存…") }
+    static var deleteProfile: String { tr("Delete", "Supprimer", "Eliminar", "Löschen", "削除") }
+    static var saveProfileTitle: String { tr("Save this layout as a profile", "Enregistrer cette disposition comme profil", "Guardar esta disposición como perfil", "Diese Anordnung als Profil sichern", "この配置をプロファイルとして保存") }
+    static var saveProfileText: String { tr("Which icons are visible, hidden or in the Floating Bar. Switch profiles from this menu or with ⌃⌥⌘P.", "Quelles icônes sont visibles, masquées ou dans la barre flottante. Changez de profil depuis ce menu ou avec ⌃⌥⌘P.", "Qué iconos están visibles, ocultos o en la barra flotante. Cambia de perfil desde este menú o con ⌃⌥⌘P.", "Welche Symbole sichtbar, ausgeblendet oder in der schwebenden Leiste sind. Wechsle das Profil hier oder mit ⌃⌥⌘P.", "表示・非表示・フローティングバーのアイコン配置。このメニューか ⌃⌥⌘P で切り替えます。") }
+    static var profilePlaceholder: String { tr("Work, Presentation…", "Travail, Présentation…", "Trabajo, Presentación…", "Arbeit, Präsentation …", "仕事、プレゼン…") }
+    static var hideWhileSharing: String { tr("Keep icons hidden while the screen is shared", "Garder les icônes masquées pendant le partage d'écran", "Mantener los iconos ocultos al compartir la pantalla", "Symbole beim Teilen des Bildschirms ausgeblendet lassen", "画面共有中はアイコンを隠したままにする") }
+    static var hideWhileSharingHelp: String { tr("When macOS shows that the screen is shared or recorded, the Floating Bar closes and hovering, clicking or scrolling the menu bar no longer reveals the hidden icons.", "Quand macOS indique que l'écran est partagé ou enregistré, la barre flottante se ferme et survoler, cliquer ou faire défiler la barre des menus ne montre plus les icônes masquées.", "Cuando macOS indica que la pantalla se comparte o se graba, la barra flotante se cierra y los iconos ocultos dejan de aparecer.", "Wenn macOS anzeigt, dass der Bildschirm geteilt oder aufgenommen wird, schließt sich die Leiste und ausgeblendete Symbole erscheinen nicht mehr von selbst.", "画面の共有・収録中はフローティングバーを閉じ、隠したアイコンを自動で表示しません。") }
+    static var save: String { tr("Save", "Enregistrer", "Guardar", "Sichern", "保存") }
+    static var cancel: String { tr("Cancel", "Annuler", "Cancelar", "Abbrechen", "キャンセル") }
     static var settingsMenu: String { tr("Settings…", "Réglages…", "Ajustes…", "Einstellungen …", "設定…") }
     static var checkUpdates: String { tr("Check for Updates…", "Rechercher des mises à jour…", "Buscar actualizaciones…", "Nach Updates suchen …", "アップデートを確認…") }
     static var quit: String { tr("Quit Lustre", "Quitter Lustre", "Salir de Lustre", "Lustre beenden", "Lustre を終了") }

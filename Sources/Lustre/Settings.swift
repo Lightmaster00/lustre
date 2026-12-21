@@ -71,6 +71,8 @@ private struct GeneralTab: View {
                 Toggle(S.onHover, isOn: $prefs.showOnHover)
                 Toggle(S.onScroll, isOn: $prefs.showOnScroll)
                 Toggle(S.autoRehide, isOn: $prefs.autoRehide)
+                Toggle(S.hideWhileSharing, isOn: $prefs.hideWhileSharing)
+                    .help(S.hideWhileSharingHelp)
                 if prefs.autoRehide {
                     LabeledContent(S.afterSeconds(Int(prefs.rehideDelay))) {
                         Slider(value: $prefs.rehideDelay, in: 2...30, step: 1).frame(width: 220)

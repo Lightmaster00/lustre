@@ -40,8 +40,19 @@ You can also sort icons in **Settings › Menu Bar Items** by dragging them betw
 | ⌃⌥⌘H | Show / hide the hidden icons |
 | ⌃⌥⌘B | Open the Floating Bar |
 | ⌃⌥⌘F | Find any menu bar item by name, Return opens it |
+| ⌃⌥⌘P | Switch to the next profile |
 
-Right-click ✦ for the menu (moods, settings, updates).
+Right-click ✦ for the menu (moods, profiles, settings, updates).
+
+### Profiles
+
+A profile remembers which icons are visible, hidden or in the Floating Bar: one for work, one for
+presentations… Save the current layout from the menu (*Profile › Save Current Layout…*), switch from
+the same menu or with ⌃⌥⌘P. Lustre moves the icons for you.
+
+While the screen is shared or recorded (macOS shows its indicator), Lustre closes the Floating Bar
+and the hidden icons stay hidden: hovering, clicking or scrolling the menu bar no longer reveals them.
+Turn it off in *Settings › General*.
 
 ### Moods
 
