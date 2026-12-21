@@ -11,6 +11,7 @@ final class Services {
     let actions: ItemActions
     let floatingBar: FloatingBarController
     let search: SearchController
+    let profiles: ProfileController
 
     init() {
         sections = MenuBarSections()
@@ -19,6 +20,7 @@ final class Services {
         actions = ItemActions(sections: sections)
         floatingBar = FloatingBarController(sections: sections, actions: actions)
         search = SearchController(sections: sections, actions: actions)
+        profiles = ProfileController(sections: sections, actions: actions, floatingBar: floatingBar)
     }
 }
 
@@ -101,6 +103,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         moodItem.submenu = moodMenu
         menu.addItem(moodItem)
+
+        let profileItem = NSMenuItem(title: S.profileMenu, action: nil, keyEquivalent: "")
+        let profileMenu = NSMenu()
+        for profile in prefs.profiles {
+            let item = NSMenuItem(title: profile.name, action: #selector(applyProfile(_:)), keyEquivalent: "")
+            item.representedObject = profile.id
+            item.state = profile.id == prefs.activeProfileID ? .on : .off
+            profileMenu.addItem(item)
+        }
+        if !prefs.profiles.isEmpty { profileMenu.addItem(.separator()) }
+        profileMenu.addItem(NSMenuItem(title: S.saveProfile, action: #selector(saveProfile), keyEquivalent: ""))
+        if !prefs.profiles.isEmpty {
+            let deleteItem = NSMenuItem(title: S.deleteProfile, action: nil, keyEquivalent: "")
+            let deleteMenu = NSMenu()
+            for profile in prefs.profiles {
+                let item = NSMenuItem(title: profile.name, action: #selector(deleteProfile(_:)), keyEquivalent: "")
+                item.representedObject = profile.id
+                deleteMenu.addItem(item)
+            }
+            deleteItem.submenu = deleteMenu
+            profileMenu.addItem(deleteItem)
+        }
+        profileItem.submenu = profileMenu
+        menu.addItem(profileItem)
         menu.addItem(.separator())
 
         menu.addItem(NSMenuItem(title: S.settingsMenu, action: #selector(openSettings), keyEquivalent: ","))
@@ -127,6 +153,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     @objc private func checkUpdates() { Updater.checkNow() }
     @objc private func quit() { NSApp.terminate(nil) }
 
+    @objc private func applyProfile(_ sender: NSMenuItem) {
+        guard let id = sender.representedObject as? UUID, let profile = prefs.profiles.first(where: { $0.id == id }) else { return }
+        services.profiles.apply(profile)
+    }
+
+    @objc private func deleteProfile(_ sender: NSMenuItem) {
+        guard let id = sender.representedObject as? UUID, let profile = prefs.profiles.first(where: { $0.id == id }) else { return }
+        services.profiles.delete(profile)
+    }
+
+    /// Asks for a name and keeps the current arrangement under it (replacing a profile of the same name).
+    @objc private func saveProfile() {
+        let alert = NSAlert()
+        alert.messageText = S.saveProfileTitle
+        alert.informativeText = S.saveProfileText
+        let field = NSTextField(frame: CGRect(x: 0, y: 0, width: 240, height: 24))
+        field.placeholderString = S.profilePlaceholder
+        alert.accessoryView = field
+        alert.addButton(withTitle: S.save)
+        alert.addButton(withTitle: S.cancel)
+        alert.window.initialFirstResponder = field
+        NSApp.activate(ignoringOtherApps: true)
+        if alert.runModal() == .alertFirstButtonReturn { services.profiles.saveCurrent(named: field.stringValue) }
+    }
+
     @objc private func applyMood(_ sender: NSMenuItem) {
         guard let id = sender.representedObject as? UUID else { return }
         services.moods.apply(id)
@@ -147,6 +198,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         })
         hotKeys.append(HotKeyCenter.shared.register(keyCode: kVK_ANSI_F, modifiers: mods) { [weak self] in
             self?.services.search.toggle()
+        })
+        hotKeys.append(HotKeyCenter.shared.register(keyCode: kVK_ANSI_P, modifiers: mods) { [weak self] in
+            self?.services.profiles.applyNext()
         })
     }
 

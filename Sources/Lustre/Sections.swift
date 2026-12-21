@@ -29,6 +29,8 @@ final class MenuBarSections: ObservableObject {
 
     /// While true (arranging icons), nothing hides automatically.
     var holdOpen = false
+    /// While true (screen shared), hovering, clicking or scrolling the menu bar doesn't reveal the hidden icons.
+    var revealBlocked = false
 
     static let collapsedLength: CGFloat = 10_000
     static let separatorLength: CGFloat = 14
@@ -238,7 +240,7 @@ final class MenuBarSections: ObservableObject {
         let geometry = MenuBarGeometry.shared
 
         // Hover over the empty area of the menu bar.
-        if state == .hidden && prefs.showOnHover {
+        if state == .hidden && prefs.showOnHover && !revealBlocked {
             if geometry.isOverEmptyArea(mouse) {
                 if let since = hoverSince {
                     if Date().timeIntervalSince(since) > 0.35 {
@@ -268,14 +270,14 @@ final class MenuBarSections: ObservableObject {
     }
 
     private func globalClick() {
-        guard prefs.showOnClick else { return }
+        guard prefs.showOnClick, !revealBlocked else { return }
         let p = NSEvent.mouseLocation
         guard MenuBarGeometry.shared.isOverEmptyArea(p) else { return }
         toggle(.shown)
     }
 
     private func globalScroll(_ delta: CGFloat) {
-        guard prefs.showOnScroll, abs(delta) > 1.5,
+        guard prefs.showOnScroll, !revealBlocked, abs(delta) > 1.5,
               MenuBarGeometry.shared.isInMenuBar(NSEvent.mouseLocation),
               Date().timeIntervalSince(lastScrollToggle) > 0.5 else { return }
         lastScrollToggle = Date()

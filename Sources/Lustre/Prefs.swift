@@ -31,6 +31,12 @@ final class Prefs: ObservableObject {
     @Published var autoCheckUpdates: Bool { didSet { d.set(autoCheckUpdates, forKey: "autoCheckUpdates") } }
     @Published var realIcons: Bool { didSet { d.set(realIcons, forKey: "realIcons") } }
     @Published var onboarded: Bool { didSet { d.set(onboarded, forKey: "onboarded") } }
+    /// While the screen is shared or recorded, the hidden icons don't show by themselves.
+    @Published var hideWhileSharing: Bool { didSet { d.set(hideWhileSharing, forKey: "hideWhileSharing") } }
+    @Published var profiles: [LayoutProfile] {
+        didSet { if let data = try? JSONEncoder().encode(profiles) { d.set(data, forKey: "profiles") } }
+    }
+    @Published var activeProfileID: UUID? { didSet { d.set(activeProfileID?.uuidString, forKey: "activeProfile") } }
 
     @Published var moods: [Mood] {
         didSet {
@@ -59,6 +65,9 @@ final class Prefs: ObservableObject {
         autoCheckUpdates = bool("autoCheckUpdates", true)
         realIcons = bool("realIcons", false)
         onboarded = bool("onboarded", false)
+        hideWhileSharing = bool("hideWhileSharing", true)
+        profiles = d.data(forKey: "profiles").flatMap { try? JSONDecoder().decode([LayoutProfile].self, from: $0) } ?? []
+        activeProfileID = UUID(uuidString: d.string(forKey: "activeProfile") ?? "")
 
         var loaded = Mood.builtIn
         if let data = d.data(forKey: "moods"),
